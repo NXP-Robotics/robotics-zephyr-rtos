@@ -24,6 +24,8 @@
 		zephyr,console = &lpuart2;
 		zephyr,shell-uart = &lpuart2;
 		zephyr,canbus = &flexcan2;
+
+		zephyr,uart-mcumgr = &lpuart7;
 	};
 };
 
@@ -186,6 +188,13 @@
 	status = "okay";
 	current-speed = <115200>;
 	pinctrl-0 = <&lpuart5_default>;
+	pinctrl-names = "default";
+};
+
+&lpuart7 {
+	status = "okay";
+	current-speed = <921600>;
+	pinctrl-0 = <&lpuart7_default>;
 	pinctrl-names = "default";
 };
 
