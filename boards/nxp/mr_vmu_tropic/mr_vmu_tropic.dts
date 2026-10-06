@@ -35,7 +35,7 @@
 		zephyr,flash = &w25q32jvwj0;
 		zephyr,flash-controller = &soc_flash_ctrl;
 		zephyr,code-partition = &slot0_partition;
-		zephyr,uart-mcumgr = &lpuart6;
+		zephyr,uart-mcumgr = &cdc_acm_uart0;
 		zephyr,sram = &ocram2;
 		zephyr,itcm = &itcm;
 		zephyr,dtcm = &dtcm;
@@ -396,6 +396,10 @@
 
 zephyr_udc0: &usb1 {
 	status = "okay";
+
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
 };
 
 /* flexpwm output for board RGB Red/Blue LED */
