@@ -23,6 +23,7 @@
 		sw0 = &arming_button;
 		buzzer0 = &buzzer0;
 		mcuboot-button0 = &arming_button;
+		accel0 = &bmi08x_accel;
 	};
 
 	chosen {
