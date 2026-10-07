@@ -28,6 +28,7 @@
 		magn0 = &bmm350;
 		pressure-sensor = &bmp390;
 		watchdog0 = &wdog0;
+		accel0 = &bmi08x_accel;
 	};
 
 	chosen {
