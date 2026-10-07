@@ -24,6 +24,7 @@
 		red-pwm-led = &red_pwm_led;
 		green-pwm-led = &green_pwm_led;
 		blue-pwm-led = &blue_pwm_led;
+		6dof-motion-drdy0 = &icm45686;
 	};
 
 	chosen {
