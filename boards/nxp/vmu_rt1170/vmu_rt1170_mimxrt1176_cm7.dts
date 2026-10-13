@@ -24,6 +24,7 @@
 		buzzer0 = &buzzer0;
 		mcuboot-button0 = &arming_button;
 		accel0 = &bmi08x_accel;
+		magn0 = &bmm350;
 		pressure-sensor = &bmp390_0;
 		6dof-motion-drdy0 = &icm45686_0;
 	};
@@ -336,11 +337,6 @@
 &lpi2c1 {
 	status = "okay";
 
-	ist8310: ist8310@e {
-		compatible = "isentek,ist8310";
-		reg = <0xe>;
-	};
-
 	ncp5623c: ncp5623c@39 {
 		compatible = "onnn,ncp5623c";
 		reg = <0x39>;
@@ -374,10 +370,10 @@
 	status = "okay";
 	clock-frequency = <I2C_BITRATE_FAST>;
 
-	bmm150: bmm150@10 {
-		compatible = "bosch,bmm150";
+	bmm350: bmm350@14 {
+		compatible = "bosch,bmm350";
+		reg = <0x14>;
 		status = "okay";
-		reg = <0x10>;
 	};
 
 	bmp390_1: bmp390@77 {
