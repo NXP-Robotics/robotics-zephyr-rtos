@@ -247,20 +247,24 @@ mr_mcxn_t1_flexio_adc: &lpadc1 {};
 
 		/*
 		 * slot0 and slot1 partitions must be equal in size for
-		 * MCUboot swap upgrades and are 968K each, ending exactly
-		 * at 0x200000. 32K was moved from the slots to mcuboot to
-		 * make room for DFU support.
+		 * MCUboot swap upgrades.
 		 */
 		slot0_partition: partition@1c000 {
 			compatible = "zephyr,mapped-partition";
 			label = "image-0";
-			reg = <0x0001c000 DT_SIZE_K(968)>;
+			reg = <0x0001c000 DT_SIZE_K(952)>;
 		};
 
-		slot1_partition: partition@10e000 {
+		slot1_partition: partition@10a000 {
 			compatible = "zephyr,mapped-partition";
 			label = "image-1";
-			reg = <0x0010e000 DT_SIZE_K(968)>;
+			reg = <0x0010e000 DT_SIZE_K(952)>;
+		};
+
+		storage_partition: partition@1f8000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x001f8000 DT_SIZE_K(32)>;
 		};
 	};
 };
