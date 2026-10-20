@@ -15,6 +15,13 @@
 	model = "NXP MR-NavQ95B";
 	compatible = "nxp,navq95";
 
+	aliases {
+		pressure-sensor = &bmp581;
+		magn0 = &bmm350;
+		accel0 = &bmi08x_accel;
+		6dof-motion-drdy0 = &icm45686;
+	};
+
 	chosen {
 		/* TCM */
 		zephyr,flash = &itcm;
