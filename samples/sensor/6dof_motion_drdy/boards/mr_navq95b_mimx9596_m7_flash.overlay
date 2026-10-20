@@ -1,0 +1,15 @@
+/*
+ * Copyright 2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+
+/*
+ * Disable the on-board I3C sensors (bmp581, bmm350) for this sample.
+ * They are not used by 6dof_motion_drdy and currently fail to
+ * initialize ("Cannot find I3C device descriptor") on this board,
+ * which otherwise clutters the boot log.
+ */
+&bmp581 { status = "disabled"; };
+&bmm350 { status = "disabled"; };
