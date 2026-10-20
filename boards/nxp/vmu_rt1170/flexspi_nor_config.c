@@ -122,23 +122,3 @@ const struct flexspi_nor_config_t g_flash_fast_config = {
 	.serial_nor_type = 2,
 	.reserve2[0] = 0x7008200,
 };
-
-
-__ramfunc int imxrt_reclock_initialize(void)
-{
-	const uint32_t instance =  1;
-
-	volatile struct flexspi_nor_config_t bootConfig;
-
-	memcpy((struct flexspi_nor_config_t *)&bootConfig, &g_flash_fast_config,
-	       sizeof(struct flexspi_nor_config_t));
-	bootConfig.mem_config.tag = FLEXSPI_CFG_BLK_TAG;
-
-	ROM_API_Init();
-
-	ROM_FLEXSPI_NorFlash_Init(instance, (struct flexspi_nor_config_t *)&bootConfig);
-
-	return 0;
-}
-
-SYS_INIT(imxrt_reclock_initialize,  PRE_KERNEL_1, 0);

@@ -216,7 +216,17 @@
 	reg = <0x400cc000 0x4000>, <0x30000000 DT_SIZE_M(64)>;
 
 	ext_flash_ctrl: flash-controller@0 {
-		compatible = "nxp,imx-flexspi-mx25um51345g";
+		/*
+		 * Use the generic FlexSPI NOR driver (nxp,imx-flexspi-nor) rather
+		 * than the vendor-specific mx25um51345g driver. The generic driver
+		 * is execute-in-place (XIP) aware: it guards every controller
+		 * reconfigure/reset with memc_flexspi_is_running_xip(), so it does
+		 * not corrupt code execution when a second image (for example
+		 * MCUboot) re-initializes the controller the CPU is running from.
+		 * The vendor mx25um51345g driver has no such guard and faults the
+		 * core before main() when used as a bootloader flash driver.
+		 */
+		compatible = "nxp,imx-flexspi-nor";
 		/* MX25UM51245G is 64MB, 512MBit flash part */
 		size = <DT_SIZE_M(64 * 8)>;
 		reg = <0>;
@@ -232,7 +242,7 @@
 			compatible = "soc-nv-flash";
 			reg = <0x0 DT_SIZE_M(64)>;
 			erase-block-size = <DT_SIZE_K(4)>;
-			write-block-size = <2>; /* FLASH_MCUX_FLEXSPI_MX25UM51345G_OPI_DTR set */
+			write-block-size = <1>;
 
 			#address-cells = <1>;
 			#size-cells = <1>;

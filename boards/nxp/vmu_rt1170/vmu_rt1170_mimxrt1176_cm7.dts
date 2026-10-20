@@ -34,13 +34,13 @@
 		zephyr,sram1 = &ocram2; /* TODO Merge with other OCRAM */
 		zephyr,dtcm = &dtcm;
 		zephyr,itcm = &itcm;
-		zephyr,console = &lpuart1;
-		zephyr,shell-uart = &lpuart1;
+		zephyr,console = &lpuart11;
+		zephyr,shell-uart = &lpuart11;
 		zephyr,canbus = &flexcan1;
 		zephyr,flash-controller = &ext_flash_ctrl;
 		zephyr,flash = &mx25um51345g;
 		zephyr,code-partition = &slot0_partition;
-		zephyr,uart-mcumgr = &lpuart1;
+		zephyr,uart-mcumgr = &cdc_acm_uart0;
 	};
 
 	/* This is the Arming Button on the included GPS module for 10 pin JST-GH */
@@ -519,4 +519,16 @@
 
 zephyr_udc0: &usb1 {
 	status = "okay";
+	phy-handle = <&usbphy1>;
+
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&usbphy1 {
+	status = "okay";
+	tx-d-cal = <4>;
+	tx-cal-45-dp-ohms = <7>;
+	tx-cal-45-dm-ohms = <7>;
 };
