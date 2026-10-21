@@ -1,0 +1,20 @@
+/*
+ * Copyright 2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	aliases {
+		rtc = &counter_rtc;
+	};
+};
+
+/* Enable the SNVS RTC and expose it as the "rtc" alias for samples/drivers/rtc */
+&snvs_rtc {
+	status = "okay";
+};
+
+&counter_rtc {
+	status = "okay";
+};
