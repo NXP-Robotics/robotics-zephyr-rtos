@@ -1,0 +1,20 @@
+/*
+ * Copyright 2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	chosen {
+		uart,passthrough = &lpuart7;
+	};
+};
+
+&lpuart7 {
+	status = "okay";
+	current-speed = <921600>;
+	hw-flow-control;
+	pinctrl-0 = <&lpuart7_default>;
+	pinctrl-1 = <&lpuart7_flowcontrol>;
+	pinctrl-names = "default", "flowcontrol";
+};
