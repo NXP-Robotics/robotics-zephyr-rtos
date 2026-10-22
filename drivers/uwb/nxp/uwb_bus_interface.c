@@ -49,7 +49,7 @@ LOG_MODULE_REGISTER(nxp_bus_interface, CONFIG_UWB_NXP_LOG_LEVEL);
 #define DIRECTIONAL_BYTE_WRITE  0x00
 #define DIRECTIONAL_BYTE_READ   0xFF
 
-static struct spi_dt_spec spi_spec = SPI_DT_SPEC_GET(UWB_NODE, SPI_OP, 0);
+static struct spi_dt_spec spi_spec = SPI_DT_SPEC_GET(UWB_NODE, SPI_OP);
 static int g_transfer_status;
 
 /* This semaphore is signaled when SPI write is completed successfully*/

@@ -5,6 +5,7 @@ zephyr_sources(
     uwb_bus_interface.c
     uwb_bus_io.c
     uwb_nxp_host.c
+    uwb_nxp_uci.c
     uwb_tml_transport.c
 )
 

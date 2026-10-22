@@ -32,3 +32,10 @@ properties:
     required: true
     description: |
       Configures pin routing and optionally pin electrical features of RW61X_PDn signal.
+
+  uwb,wakeup-gpios:
+    type: phandle-array
+    description: |
+      Optional host-driven wakeup line towards the UWB subsystem. Boards that
+      route this signal can describe it here; the driver only needs it for
+      devices that are put into a deep sleep state by the host.

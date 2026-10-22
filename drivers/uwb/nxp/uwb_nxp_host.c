@@ -17,7 +17,11 @@
 
 static bool init_flag = false;
 
+#if DT_HAS_ALIAS(uwb_i2c_device)
 const struct device *const s_i2c_device = DEVICE_DT_GET(DT_ALIAS(uwb_i2c_device));
+#else
+const struct device *const s_i2c_device = NULL;
+#endif
 
 #ifdef CONFIG_USB_DEVICE_STACK_NEXT
 #if defined(CONFIG_NXP_UWB_USB_LOG)
@@ -108,7 +112,7 @@ void *uwb_bus_i2c_init(void)
 {
 	uint32_t i2c_cfg = I2C_SPEED_SET(I2C_SPEED_STANDARD) | I2C_MODE_CONTROLLER;
 
-	if (!device_is_ready(s_i2c_device)) {
+	if (s_i2c_device == NULL || !device_is_ready(s_i2c_device)) {
 		return NULL;
 	}
 	if (i2c_configure(s_i2c_device, i2c_cfg)) {
@@ -131,7 +135,7 @@ uwb_bus_status_t uwb_bus_i2c_data_tx(const void *const context, const uint8_t ad
 	uwb_bus_status_t bus_status = kUWB_bus_Status_FAILED;
 	int status = -1;
 
-	if (txData == NULL || txLen == 0) {
+	if (s_i2c_device == NULL || txData == NULL || txLen == 0) {
 		goto exit;
 	}
 
@@ -153,7 +157,7 @@ uwb_bus_status_t uwb_bus_i2c_data_rx(const void *const context, const uint8_t ad
 	uwb_bus_status_t bus_status = kUWB_bus_Status_FAILED;
 	int status = -1;
 
-	if (rxData == NULL || rxLen == 0) {
+	if (s_i2c_device == NULL || rxData == NULL || rxLen == 0) {
 		goto exit;
 	}
 

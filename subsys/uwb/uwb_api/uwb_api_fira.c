@@ -623,7 +623,7 @@ uwb_status_code_t uwb_api_set_app_configs(const uint32_t session_handle,
 
 	uint16_t payload_length = uwb_calculate_configs_command_buffer_length(configs, num_configs);
 
-	if (payload_length) {
+	if (payload_length == 0) {
 		LOG_ERR("Could not calculate payload length");
 		return UWB_STATUS_CODE_FAILED;
 	}
