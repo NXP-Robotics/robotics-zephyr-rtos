@@ -45,6 +45,10 @@ struct paa3905_stream {
 	struct gpio_callback cb;
 	const struct device *dev;
 	struct rtio_iodev_sqe *iodev_sqe;
+	/* Set once a read is started for iodev_sqe, so the INT and backup
+	 * timer paths cannot both start one for the same request.
+	 */
+	atomic_t read_started;
 	struct k_timer timer;
 	struct k_work led_work;
 	uint16_t led_reassert_ctr;

@@ -244,7 +244,10 @@ static inline bool lpspi_rtio_next_tx_fill(const struct device *dev)
 	LPSPI_Type *base = (LPSPI_Type *)DEVICE_MMIO_NAMED_GET(dev, reg_base);
 	struct lpspi_data *data = dev->data;
 	struct lpspi_driver_data *lpspi_data = (struct lpspi_driver_data *)data->driver_data;
-	int fifo_remaining_len = config->tx_fifo_size - tx_fifo_cur_len(base);
+	/* Keep one TX FIFO entry free: the end-of-transfer TCR write below is
+	 * queued in the TX FIFO too and is lost if the FIFO is full.
+	 */
+	int fifo_remaining_len = config->tx_fifo_size - 1 - tx_fifo_cur_len(base);
 	int fill_len = MIN(lpspi_data->total.words_to_clock - lpspi_data->total.words_clocked_tx,
 			   fifo_remaining_len);
 

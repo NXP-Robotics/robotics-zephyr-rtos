@@ -145,6 +145,14 @@ static void paa3905_stream_get_data(const struct device *dev)
 		return;
 	}
 
+	/* The INT GPIO interrupt can preempt an expiring backup timer before
+	 * it disables the pin, so both paths can get here for one request.
+	 * Only the first one reads.
+	 */
+	if (atomic_set(&data->stream.read_started, 1) != 0) {
+		return;
+	}
+
 	struct paa3905_encoded_data *buf;
 	uint32_t buf_len;
 	uint32_t buf_len_required = sizeof(struct paa3905_encoded_data);
@@ -174,6 +182,7 @@ static void paa3905_stream_get_data(const struct device *dev)
 	err = sensor_clock_get_cycles(&cycles);
 	CHECKIF(err) {
 		LOG_ERR("Failed to get timestamp: %d", err);
+		rtio_sqe_drop_all(data->rtio.ctx);
 		handle_result_on_error(dev, err);
 		return;
 	}
@@ -181,6 +190,7 @@ static void paa3905_stream_get_data(const struct device *dev)
 
 	CHECKIF(!write_sqe || !read_sqe || !cb_sqe) {
 		LOG_ERR("Failed to acquire RTIO SQE's");
+		rtio_sqe_drop_all(data->rtio.ctx);
 		handle_result_on_error(dev, -ENOMEM);
 		return;
 	}
@@ -231,6 +241,7 @@ static void paa3905_gpio_callback(const struct device *gpio_dev,
 		return;
 	}
 
+	k_timer_stop(&stream->timer);
 	paa3905_stream_get_data(dev);
 }
 
@@ -300,6 +311,7 @@ void paa3905_stream_submit(const struct device *dev,
 
 	/* Store context for next submission (handled within callbacks) */
 	data->stream.iodev_sqe = iodev_sqe;
+	atomic_set(&data->stream.read_started, 0);
 
 	if (settings_changed(&data->stream, &stream)) {
 		uint8_t motion_data[6];
@@ -324,6 +336,14 @@ void paa3905_stream_submit(const struct device *dev,
 		}
 	}
 
+	/** Back-up timer allows us to keep checking in with the sensor in
+	 * spite of not having any motion. This results in allowing sensor
+	 * recovery if falling in erratic state.
+	 */
+	if (data->stream.settings.enabled.drdy) {
+		start_drdy_backup_timer(dev);
+	}
+
 	/* Re-enable interrupts */
 	err = gpio_pin_interrupt_configure_dt(&cfg->int_gpio,
 						GPIO_INT_LEVEL_ACTIVE);
@@ -331,14 +351,6 @@ void paa3905_stream_submit(const struct device *dev,
 		LOG_ERR("Failed to enable interrupt");
 		handle_result_on_error(dev, err);
 		return;
-	}
-
-	/** Back-up timer allows us to keep checking in with the sensor in
-	 * spite of not having any motion. This results in allowing sensor
-	 * recovery if falling in erratic state.
-	 */
-	if (data->stream.settings.enabled.drdy) {
-		start_drdy_backup_timer(dev);
 	}
 }
 
