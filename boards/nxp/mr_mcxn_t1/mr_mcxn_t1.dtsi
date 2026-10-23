@@ -280,7 +280,7 @@ mr_mcxn_t1_io_qdec2: &qdc1 {};
 		slot1_partition: partition@10a000 {
 			compatible = "zephyr,mapped-partition";
 			label = "image-1";
-			reg = <0x0010e000 DT_SIZE_K(952)>;
+			reg = <0x0010a000 DT_SIZE_K(952)>;
 		};
 
 		storage_partition: partition@1f8000 {
