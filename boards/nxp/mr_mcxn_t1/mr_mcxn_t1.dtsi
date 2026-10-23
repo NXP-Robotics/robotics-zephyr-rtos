@@ -178,6 +178,28 @@ mr_mcxn_t1_flexio_pwm1: &flexpwm1_pwm0 {};
 
 mr_mcxn_t1_flexio_adc: &lpadc1 {};
 
+&qdc0 {
+	pinctrl-0 = <&pinmux_qdc0>;
+	pinctrl-names = "default";
+	/* PHASEA <- TRIG_IN8 (P4_20) */
+	/* PHASEB <- TRIG_IN3 (P1_22) */
+	mux-states = <&inputmux0 0 0x37000032>,
+		     <&inputmux0 0 0x36c0002d>;
+};
+
+mr_mcxn_t1_io_qdec1: &qdc0 {};
+
+&qdc1 {
+	pinctrl-0 = <&pinmux_qdc1>;
+	pinctrl-names = "default";
+	/* PHASEA <- TRIG_IN4 (P2_6) */
+	/* PHASEB <- TRIG_IN5 (P2_0) */
+	mux-states = <&inputmux0 0 0x3900002e>,
+		     <&inputmux0 0 0x38c0002f>;
+};
+
+mr_mcxn_t1_io_qdec2: &qdc1 {};
+
 /* On-board hub IMU. */
 &flexcomm8_lpspi8 {
 	pinctrl-0 = <&pinmux_flexcomm8_lpspi>;

@@ -191,6 +191,29 @@
 		};
 	};
 
+	/* Stacking header: flex IO QDEC encoder inputs */
+	pinmux_qdc0: pinmux_qdc0 {
+		group0 {
+			pinmux = <TRIG_IN8_PIO4_20>,
+				 <TRIG_IN3_PIO1_22>;
+			slew-rate = "fast";
+			drive-strength = "low";
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	pinmux_qdc1: pinmux_qdc1 {
+		group0 {
+			pinmux = <TRIG_IN4_PIO2_6>,
+				 <TRIG_IN5_PIO2_0>;
+			slew-rate = "fast";
+			drive-strength = "low";
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
 	pinmux_flexio_spi0: pinmux_flexio_spi0 {
 		group0 {
 			pinmux = <FLEXIO0_D0_PIO0_8>,

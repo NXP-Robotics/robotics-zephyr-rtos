@@ -1,0 +1,26 @@
+/*
+ * Copyright 2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Requires the mr_mcxn_t1_io shield. Configures QDEC channel 1
+ * (qdc0, phase A/B on the shield's QDEC connector) for a physical
+ * HW-040 (KY-040) rotary encoder.
+ */
+
+/ {
+	aliases {
+		qdec0 = &mr_mcxn_t1_io_qdec1;
+	};
+};
+
+&inputmux0 {
+	status = "okay";
+};
+
+&mr_mcxn_t1_io_qdec1 {
+	status = "okay";
+	counts-per-revolution = <80>;   /* HW-040 */
+};
