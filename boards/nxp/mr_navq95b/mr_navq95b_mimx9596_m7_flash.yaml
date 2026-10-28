@@ -15,4 +15,8 @@ toolchain:
   - gnuarmemb
 supported:
   - uart
+  - i2c
+  - pwm
+  - spi
+  - watchdog
 vendor: nxp
