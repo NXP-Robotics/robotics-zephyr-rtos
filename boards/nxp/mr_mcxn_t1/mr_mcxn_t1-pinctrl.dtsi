@@ -115,6 +115,16 @@
 		};
 	};
 
+	/* Stacking header: GNSS F9P TIMEPULSE as CTIMER4 capture input (CT_INP4) */
+	pinmux_ctimer4_pps: pinmux_ctimer4_pps {
+		group0 {
+			pinmux = <CT_INP4_PIO3_8>;
+			slew-rate = "fast";
+			drive-strength = "low";
+			input-enable;
+		};
+	};
+
 	/* On-board hub IMU SPI (FC8) */
 	pinmux_flexcomm8_lpspi: pinmux_flexcomm8_lpspi {
 		group0 {

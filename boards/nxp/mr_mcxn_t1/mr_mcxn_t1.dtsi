@@ -146,6 +146,22 @@ mr_mcxn_t1_uwb_spi: &flexcomm7_lpspi7 {};
 
 mr_mcxn_t1_gnss_uart: &flexcomm7_lpuart7 {};
 
+/*
+ * GNSS F9P TIMEPULSE capture. CT_INP4 (P3_8) is routed through INPUTMUX to the
+ * CTIMER4 capture channel 0. board.c clocks CTIMER4 from PLL0 (150 MHz), the
+ * same source as the ENET QoS PTP reference, so a captured tick converts to
+ * PHC time by exact arithmetic. Left disabled: an application that disciplines
+ * the PHC enables this node together with &inputmux0.
+ * 0x1C000004 = kINPUTMUX_CtimerInp4ToTimer4Captsel.
+ */
+&ctimer4 {
+	pinctrl-0 = <&pinmux_ctimer4_pps>;
+	pinctrl-names = "default";
+	mux-states = <&inputmux0 0 0x1C000004>;
+};
+
+mr_mcxn_t1_gnss_pps: &ctimer4 {};
+
 &flexcomm9_lpspi9 {
 	pinctrl-0 = <&pinmux_flexcomm9_lpspi>;
 	pinctrl-names = "default";
