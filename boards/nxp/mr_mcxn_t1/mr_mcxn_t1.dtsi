@@ -188,10 +188,40 @@ mr_mcxn_t1_flexio_uart2: &flexcomm2_lpuart2 {};
 	pinctrl-names = "default";
 };
 
+&flexpwm0_pwm1 {
+	pinctrl-0 = <&pinmux_flexpwm0_pwm1>;
+	pinctrl-names = "default";
+};
+
+&flexpwm0_pwm2 {
+	pinctrl-0 = <&pinmux_flexpwm0_pwm2>;
+	pinctrl-names = "default";
+};
+
+&flexpwm0_pwm3 {
+	pinctrl-0 = <&pinmux_flexpwm0_pwm3>;
+	pinctrl-names = "default";
+};
+
 mr_mcxn_t1_flexio_pwm0: &flexpwm0_pwm0 {};
 
 &flexpwm1_pwm0 {
 	pinctrl-0 = <&pinmux_flexpwm1_pwm0>;
+	pinctrl-names = "default";
+};
+
+&flexpwm1_pwm1 {
+	pinctrl-0 = <&pinmux_flexpwm1_pwm1>;
+	pinctrl-names = "default";
+};
+
+&flexpwm1_pwm2 {
+	pinctrl-0 = <&pinmux_flexpwm1_pwm2>;
+	pinctrl-names = "default";
+};
+
+&flexpwm1_pwm3 {
+	pinctrl-0 = <&pinmux_flexpwm1_pwm3>;
 	pinctrl-names = "default";
 };
 

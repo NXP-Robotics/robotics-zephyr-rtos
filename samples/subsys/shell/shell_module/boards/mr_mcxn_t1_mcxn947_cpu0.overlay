@@ -1,0 +1,25 @@
+/*
+ * Copyright 2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&flexpwm0 {
+	status = "okay";
+};
+
+&flexpwm0_pwm0 {
+	status = "okay";
+};
+
+&flexpwm0_pwm1 {
+	status = "okay";
+};
+
+&flexpwm0_pwm2 {
+	status = "okay";
+};
+
+&flexpwm0_pwm3 {
+	status = "okay";
+};

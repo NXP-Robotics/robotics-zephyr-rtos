@@ -180,10 +180,31 @@
 	/* Stacking header: flex IO FlexPWM0 channels */
 	pinmux_flexpwm0_pwm0: pinmux_flexpwm0_pwm0 {
 		group0 {
-			pinmux = <PWM0_A0_PIO3_0>,
-				 <PWM0_B1_PIO3_7>,
-				 <PWM0_B2_PIO3_9>,
-				 <PWM0_B3_PIO3_11>;
+			pinmux = <PWM0_A0_PIO3_0>;
+			slew-rate = "fast";
+			drive-strength = "low";
+		};
+	};
+
+	pinmux_flexpwm0_pwm1: pinmux_flexpwm0_pwm1 {
+		group0 {
+			pinmux = <PWM0_B1_PIO3_7>;
+			slew-rate = "fast";
+			drive-strength = "low";
+		};
+	};
+
+	pinmux_flexpwm0_pwm2: pinmux_flexpwm0_pwm2 {
+		group0 {
+			pinmux = <PWM0_B2_PIO3_9>;
+			slew-rate = "fast";
+			drive-strength = "low";
+		};
+	};
+
+	pinmux_flexpwm0_pwm3: pinmux_flexpwm0_pwm3 {
+		group0 {
+			pinmux = <PWM0_B3_PIO3_11>;
 			slew-rate = "fast";
 			drive-strength = "low";
 		};
@@ -192,10 +213,31 @@
 	/* Stacking header: flex IO FlexPWM1 channels */
 	pinmux_flexpwm1_pwm0: pinmux_flexpwm1_pwm0 {
 		group0 {
-			pinmux = <PWM1_A2_PIO2_2>,
-				 <PWM1_B0_PIO2_7>,
-				 <PWM1_B1_PIO2_5>,
-				 <PWM1_B3_PIO2_1>;
+			pinmux = <PWM1_B0_PIO2_7>;
+			slew-rate = "fast";
+			drive-strength = "low";
+		};
+	};
+
+	pinmux_flexpwm1_pwm1: pinmux_flexpwm1_pwm1 {
+		group0 {
+			pinmux = <PWM1_B1_PIO2_5>;
+			slew-rate = "fast";
+			drive-strength = "low";
+		};
+	};
+
+	pinmux_flexpwm1_pwm2: pinmux_flexpwm1_pwm2 {
+		group0 {
+			pinmux = <PWM1_A2_PIO2_2>;
+			slew-rate = "fast";
+			drive-strength = "low";
+		};
+	};
+
+	pinmux_flexpwm1_pwm3: pinmux_flexpwm1_pwm3 {
+		group0 {
+			pinmux = <PWM1_B3_PIO2_1>;
 			slew-rate = "fast";
 			drive-strength = "low";
 		};
