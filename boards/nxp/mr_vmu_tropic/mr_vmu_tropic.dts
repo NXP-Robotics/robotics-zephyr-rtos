@@ -55,7 +55,6 @@
 			label = "Arming Switch";
 			gpios = <&gpio2 12 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
 			zephyr,code = <INPUT_KEY_0>;
-			status = "disabled";
 		};
 	};
 
