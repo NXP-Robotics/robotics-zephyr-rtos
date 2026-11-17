@@ -7,7 +7,11 @@
 /*
  * Requires the mr_mcxn_t1_io shield. Configures QDEC channel 1
  * (qdc0, phase A/B on the shield's QDEC connector) for a physical
- * HW-040 (KY-040) rotary encoder.
+ * HW-040 (KY-040) rotary encoder. Wiring:
+ *   HW-040 CLK (A) -> P4_20 / TRIG_IN8 (PHASEA)
+ *   HW-040 DT  (B) -> P1_22 / TRIG_IN3 (PHASEB)
+ *   HW-040 +       -> VCC
+ *   HW-040 GND     -> GND
  */
 
 / {
