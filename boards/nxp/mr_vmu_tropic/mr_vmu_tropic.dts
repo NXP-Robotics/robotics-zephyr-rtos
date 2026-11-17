@@ -406,7 +406,7 @@ zephyr_udc0: &usb1 {
 	status = "okay";
 	pinctrl-0 = <&pinmux_flexpwm3_pwm2_rb>;
 	pinctrl-names = "default";
-	nxp,prescaler = <16>;
+	nxp,prescaler = <128>;
 };
 
 /* flexpwm output for board RGB Green LED */
@@ -414,7 +414,7 @@ zephyr_udc0: &usb1 {
 	status = "okay";
 	pinctrl-0 = <&pinmux_flexpwm1_pwm3_g>;
 	pinctrl-names = "default";
-	nxp,prescaler = <16>;
+	nxp,prescaler = <128>;
 };
 
 /* flexpwm output for buzzer */
