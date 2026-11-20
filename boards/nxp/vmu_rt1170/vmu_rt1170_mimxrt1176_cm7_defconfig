@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2021, 2026 NXP
+# Copyright 2021, 2026 NXP
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -24,4 +24,3 @@ CONFIG_SPI_NXP_LPSPI_CPU_RTIO=y
 # Enable Sensor Async API required for RTIO-based sensor support
 CONFIG_SENSOR_ASYNC_API=y
 
-CONFIG_TICKLESS_KERNEL=n
