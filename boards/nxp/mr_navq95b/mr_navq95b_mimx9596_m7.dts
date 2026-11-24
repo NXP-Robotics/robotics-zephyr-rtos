@@ -207,19 +207,23 @@
 };
 
 &i3c1 {
-	pinctrl-0 = <&i3c1_default>;
-	pinctrl-names = "default";
-	status = "okay";
-	i2c-scl-hz = <400000>;
+	status = "disabled";
+};
 
-	bmp581: bmp581@460000000000000050 {
+&lpi2c1 {
+	status = "okay";
+	pinctrl-0 = <&lpi2c1_default>;
+	pinctrl-names = "default";
+	clock-frequency = <I2C_BITRATE_FAST>;   /* or I2C_BITRATE_STANDARD */
+
+	bmp581: bmp581@46 {
 		compatible = "bosch,bmp581";
-		reg = <0x46 0x0 0x50>;
+		reg = <0x46>;
 	};
 
-	bmm350: bmm350@140000000000000050 {
+	bmm350: bmm350@14 {
 		compatible = "bosch,bmm350";
-		reg = <0x14 0x0 0x50>;
+		reg = <0x14>;
 	};
 };
 
