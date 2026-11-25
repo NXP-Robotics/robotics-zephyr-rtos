@@ -36,7 +36,7 @@
 &mr_mcxn_t1_uwb_spi {
 	status = "okay";
 
-	/*data-pin-config = "sdo-in,sdi-out";*/
+	data-pin-config = "sdo-in,sdi-out";
 
 	sr250: sr250@0 {
 		compatible = "nxp,uwb-device";
