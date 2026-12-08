@@ -62,7 +62,7 @@
 		/* MX25UM51345G is 64MB, 512MBit flash part */
 		size = <DT_SIZE_M(64*8)>;
 		reg = <0>;
-		spi-max-frequency = <DT_FREQ_M(120)>;
+		spi-max-frequency = <DT_FREQ_M(200)>;
 		status = "okay";
 		jedec-id = [c2 81 3a];
 		cs-interval = <2>;
