@@ -2,39 +2,55 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-09-18T13:44:07Z",
+    "created": "2026-12-09T16:35:15Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.28"
   },
-  "name": "robotics-zephyr-rtos-0.7.0",
+  "name": "robotics-zephyr-rtos-0.8.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/9054087e-0cf6-4725-b9d4-d42420c8682d",
+  "documentNamespace": "https://nxp.com/spdx/65cee843-29bf-4472-95bd-cb42c498a6c8",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-9054087e-0cf6-4725-b9d4-d42420c8682d",
+      "SPDXID": "SPDXRef-package-65cee843-29bf-4472-95bd-cb42c498a6c8",
       "name": "robotics-zephyr-rtos",
-      "versionInfo": "0.7.0",
+      "versionInfo": "0.8.0",
       "licenseConcluded": "(Apache-2.0)",
       "licenseDeclared": "(Apache-2.0)",
-      "downloadLocation": "https://github.com/nxp-robotics/robotics-zephyr-rtos",
+      "downloadLocation": "https://github.com/NXP-Robotics/robotics-zephyr-rtos",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-9054087e-0cf6-4725-b9d4-d42420c8682d---db519887-4e87-4b28-9e99-a7c3b773e298",
+      "SPDXID": "SPDXRef-package-115290ff-a95c-4125-9a44-7c7e88f92339",
       "name": "zephyrproject-rtos/zephyr",
-      "versionInfo": "20260727-snapshot-231e3c5c",
+      "versionInfo": "v4.5.0-rc1",
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",
       "homepage": "https://github.com/zephyrproject-rtos",
       "downloadLocation": "NOASSERTION",
       "originator": "Organization: unknown",
       "supplier": "NOASSERTION",
-      "externalRefs": [],
+      "externalRefs": [
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:zephyrproject:zephyr:4.5.0:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:zephyrproject_rtos:zephyr:4.5.0:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:zephyrproject:zephyr:4.5.0:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
       "filesAnalyzed": false
     }
   ],
@@ -42,12 +58,12 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-9054087e-0cf6-4725-b9d4-d42420c8682d"
+      "relatedSpdxElement": "SPDXRef-package-65cee843-29bf-4472-95bd-cb42c498a6c8"
     },
     {
-      "spdxElementId": "SPDXRef-package-9054087e-0cf6-4725-b9d4-d42420c8682d",
+      "spdxElementId": "SPDXRef-package-65cee843-29bf-4472-95bd-cb42c498a6c8",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-9054087e-0cf6-4725-b9d4-d42420c8682d---db519887-4e87-4b28-9e99-a7c3b773e298"
+      "relatedSpdxElement": "SPDXRef-package-115290ff-a95c-4125-9a44-7c7e88f92339"
     }
   ]
 }
